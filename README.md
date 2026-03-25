@@ -19,6 +19,14 @@ The Appointment Manager is a full‑stack web application built with Node.js (Ex
 
 ---
 
+### Screenshots
+
+![Appointmet Page](./screenshots/screenshot_1.png)
+![Admin Page](./screenshots/screenshot_2.png)
+![Login Page](./screenshots/screenshot_3.png)
+
+---
+
 ### Features
 
 - User Authentication

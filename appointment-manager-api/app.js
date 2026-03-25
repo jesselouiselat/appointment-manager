@@ -4,7 +4,6 @@ import authRoutes from "./src/routes/authRoutes.js";
 import cors from "cors";
 
 const app = express();
-app.use(express.json());
 
 app.use(
   cors({
@@ -13,7 +12,9 @@ app.use(
   }),
 );
 
-app.use("/appointment-manager/appointment/", customerRoutes);
+app.use(express.json());
+
+app.use("/appointment-manager/appointment", customerRoutes);
 app.use("/appointment-manager/auth", authRoutes);
 
 app.get("/test", (req, res) => {

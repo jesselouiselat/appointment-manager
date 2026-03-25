@@ -16,6 +16,7 @@ export default function Admin() {
     contactNumber: "",
     date: "",
     time: "",
+    status: "",
   });
 
   const [search, setSearch] = useState("");
@@ -84,6 +85,7 @@ export default function Admin() {
       contactNumber: item.contactNumber,
       date: item.date,
       time: item.time,
+      status: item.status,
     });
   }
 
@@ -110,6 +112,7 @@ export default function Admin() {
         contactNumber: "",
         date: "",
         time: "",
+        status: "",
       });
     } catch (err) {
       console.log(err);
@@ -214,6 +217,12 @@ export default function Admin() {
             value={formData.time}
             onChange={handleChange}
           />
+
+          <select value={formData.status} name="status" onChange={handleChange}>
+            <option value="pending">pending</option>
+            <option value="cancelled">cancelled</option>
+            <option value="completed">completed</option>
+          </select>
 
           <button type="submit" className="bg-green-600 text-white px-3 py-2">
             Update

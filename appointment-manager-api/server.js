@@ -1,7 +1,7 @@
 import app from "./app.js";
 import sequelize from "./src/configs/db.js";
 
-const port = 5000;
+const port = 5001;
 
 try {
   await sequelize.authenticate();

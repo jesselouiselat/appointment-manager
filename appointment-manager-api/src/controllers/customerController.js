@@ -42,7 +42,7 @@ export const addCustomerAppointment = async (req, res) => {
 export const editCustomerAppointment = async (req, res) => {
   try {
     const { id } = req.params;
-    const { firstName, lastName, contactNumber, date, time } = req.body;
+    const { firstName, lastName, contactNumber, date, time, status } = req.body;
 
     const customer = await CustomerAppointment.findOne({ where: { id } });
     if (!customer) {
@@ -56,7 +56,14 @@ export const editCustomerAppointment = async (req, res) => {
     if (contactNumberError)
       return res.status(400).json({ message: contactNumberError });
 
-    await customer.update({ firstName, lastName, contactNumber, date, time });
+    await customer.update({
+      firstName,
+      lastName,
+      contactNumber,
+      date,
+      time,
+      status,
+    });
 
     res
       .status(200)
